@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | bingshun2006-byte</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+        :root {
+            --bg: #f4f7ff;
+            --text: #1a1a2e;
+            --card: #ffffff;
+            --accent: #6366f1;
+        }
+        .dark {
+            --bg: #0f172a;
+            --text: #e2e8f0;
+            --card: #1e293b;
+            --accent: #818cf8;
+        }
+        body {background:var(--bg);color:var(--text);transition:0.3s;padding:2rem 5%;}
+        nav {margin-bottom:3rem;}
+        nav a {color:var(--accent);text-decoration:none;font-size:1.1rem;}
+        .container {max-width:1000px;margin:0 auto;}
+        h1 {margin-bottom:2rem;color:var(--accent);}
+    </style>
+</head>
+<body>
+    <nav><a href="index.html">← Back Home</a></nav>
+    <div class="container">
+        <h1>My Gallery</h1>
+        <p>Put your images here.</p>
+    </div>
+<script>
+if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+</script>
+</body>
+</html>

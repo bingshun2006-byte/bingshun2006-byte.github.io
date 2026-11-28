@@ -5,35 +5,217 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | bingshun2006-byte</title>
     <style>
-        * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
         :root {
             --bg: #f4f7ff;
             --text: #1a1a2e;
             --card: #ffffff;
             --accent: #6366f1;
+            --shadow: rgba(0,0,0,0.1);
         }
         .dark {
             --bg: #0f172a;
             --text: #e2e8f0;
             --card: #1e293b;
             --accent: #818cf8;
+            --shadow: rgba(0,0,0,0.35);
         }
-        body {background:var(--bg);color:var(--text);transition:0.3s;padding:2rem 5%;}
-        nav {margin-bottom:3rem;}
-        nav a {color:var(--accent);text-decoration:none;font-size:1.1rem;}
-        .container {max-width:800px;margin:0 auto;background:var(--card);padding:2rem;border-radius:14px;}
-        h1 {margin-bottom:1rem;color:var(--accent);}
-        p {line-height:1.7;margin-bottom:1rem;}
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s ease;
+            overflow-x: hidden;
+        }
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 999;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            background: rgba(var(--bg), 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 99;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 0.8rem;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        #themeBtn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+        .content-card {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px var(--shadow);
+        }
+        h1 {
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+        p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        @media (max-width:768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card);
+                padding: 1rem;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
     </style>
 </head>
 <body>
-    <nav><a href="index.html">← Back Home</a></nav>
+    <canvas id="particles"></canvas>
+    <div class="progress-bar" id="progress"></div>
+    <nav>
+        <div class="logo">bingshun2006-byte</div>
+        <div class="nav-links" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+        <div style="display:flex;gap:0.8rem;align-items:center;">
+            <button id="themeBtn">🌙</button>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
     <div class="container">
-        <h1>About Me</h1>
-        <p>Write your about content here.</p>
+        <div class="content-card">
+            <h1>About Me</h1>
+            <p>Hello, I'm Bing Shun, a frontend learner who loves building websites and experimenting with web animations.</p>
+            <p>I enjoy learning HTML, CSS, JavaScript and using GitHub Pages to host my projects.</p>
+            <p>Feel free to explore my portfolio and gallery.</p>
+        </div>
     </div>
+
 <script>
-if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+// Theme
+const themeBtn = document.getElementById('themeBtn');
+if(localStorage.getItem('theme') === 'dark'){
+    document.body.classList.add('dark');
+    themeBtn.textContent = '☀️';
+}
+themeBtn.onclick = ()=>{
+    document.body.classList.toggle('dark');
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+};
+
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+hamburger.onclick = ()=> navMenu.classList.toggle('open');
+
+// Scroll Progress
+window.onscroll = ()=>{
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height)*100;
+    document.getElementById('progress').style.width = scrolled + "%";
+};
+
+// Particle
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+class Particle{
+    constructor(){
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.r = Math.random()*2 + 0.5;
+        this.sx = (Math.random()-0.5)*0.8;
+        this.sy = (Math.random()-0.5)*0.8;
+    }
+    draw(){
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent');
+        ctx.fill();
+    }
+    update(){
+        this.x += this.sx;
+        this.y += this.sy;
+        if(this.x<0||this.x>canvas.width) this.sx *= -1;
+        if(this.y<0||this.y>canvas.height) this.sy *= -1;
+    }
+}
+for(let i=0;i<60;i++) particles.push(new Particle());
+function drawParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        p.update(); p.draw();
+    })
+    requestAnimationFrame(drawParticles);
+}
+drawParticles();
 </script>
 </body>
 </html>

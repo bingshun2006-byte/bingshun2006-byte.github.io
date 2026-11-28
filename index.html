@@ -1,615 +1,465 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bing Shun · Portfolio</title>
-  <meta name="description" content="Personal portfolio homepage — creative, interactive, responsive." />
-  <style>
-    /* ============ Theme variables ============ */
-    :root {
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --grad: linear-gradient(135deg, var(--accent), var(--accent-2));
-      --radius: 18px;
-      --transition: .35s cubic-bezier(.4,0,.2,1);
-      --font: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
-    }
-    html[data-theme="dark"] {
-      --bg: #0b0f1a;
-      --bg-soft: #131a2a;
-      --card: #1a2236;
-      --text: #e8ecf5;
-      --muted: #9aa4bd;
-      --border: rgba(255,255,255,.08);
-      --shadow: 0 18px 40px rgba(0,0,0,.45);
-    }
-    html[data-theme="light"] {
-      --bg: #f4f6fb;
-      --bg-soft: #ffffff;
-      --card: #ffffff;
-      --text: #1a2233;
-      --muted: #5b6478;
-      --border: rgba(20,30,60,.1);
-      --shadow: 0 18px 40px rgba(30,40,80,.12);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background var(--transition), color var(--transition);
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    section { padding: 96px 7%; }
-    .container { max-width: 1100px; margin: 0 auto; }
-
-    /* ============ Background canvas ============ */
-    #particles { position: fixed; inset: 0; z-index: -1; }
-
-    /* ============ Scroll progress ============ */
-    #progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--grad); z-index: 1000;
-    }
-
-    /* ============ Navbar ============ */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 7%;
-      backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 70%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: .5px; }
-    .logo span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .nav-links { display: flex; gap: 28px; align-items: center; }
-    .nav-links a { color: var(--muted); font-size: .95rem; position: relative; transition: color var(--transition); }
-    .nav-links a::after {
-      content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0%;
-      background: var(--grad); transition: width var(--transition);
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-
-    .nav-actions { display: flex; gap: 12px; align-items: center; }
-    .icon-btn {
-      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-size: 1.1rem;
-      display: grid; place-items: center; transition: var(--transition);
-    }
-    .icon-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-
-    #hamburger { display: none; }
-
-    /* ============ Hero ============ */
-    .hero {
-      min-height: 100vh; display: flex; flex-direction: column;
-      justify-content: center; position: relative; padding-top: 120px;
-    }
-    .hero .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--accent-2); font-weight: 600; letter-spacing: 1.5px;
-      text-transform: uppercase; font-size: .8rem; margin-bottom: 18px;
-    }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.15; font-weight: 900; }
-    .hero h1 .gradient { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .typed-wrap { font-size: clamp(1.2rem, 3vw, 1.7rem); color: var(--muted); margin-top: 14px; min-height: 2.2em; }
-    #typed { color: var(--accent-2); font-weight: 700; }
-    .cursor { display: inline-block; width: 3px; height: 1.1em; background: var(--accent-2); margin-left: 3px; vertical-align: middle; animation: blink 1s infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    .hero p.bio { max-width: 560px; color: var(--muted); margin-top: 22px; }
-    .hero-btns { display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
-    .btn {
-      padding: 13px 26px; border-radius: 14px; font-weight: 700; font-size: .95rem;
-      border: 1px solid transparent; cursor: pointer; transition: var(--transition);
-    }
-    .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(99,102,241,.35); }
-    .btn.primary:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(99,102,241,.45); }
-    .btn.ghost { border-color: var(--border); background: var(--card); color: var(--text); }
-    .btn.ghost:hover { border-color: var(--accent); transform: translateY(-3px); }
-
-    .hero-stats { display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
-    .stat h3 { font-size: 1.8rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .stat span { color: var(--muted); font-size: .85rem; }
-
-    #clock {
-      position: absolute; right: 7%; top: 130px; text-align: right;
-      color: var(--muted); font-size: .9rem;
-    }
-    #clock .time { font-size: 1.4rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-
-    /* ============ Section heading ============ */
-    .section-head { margin-bottom: 48px; }
-    .section-head .tag { color: var(--accent-2); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
-    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-top: 8px; }
-    .section-head p { color: var(--muted); margin-top: 10px; max-width: 520px; }
-
-    /* ============ About ============ */
-    .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
-    .avatar {
-      aspect-ratio: 1; border-radius: 28px; background: var(--grad);
-      display: grid; place-items: center; font-size: 4rem; font-weight: 900; color: #fff;
-      box-shadow: var(--shadow); position: relative; overflow: hidden;
-    }
-    .avatar::after {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.25), transparent 55%);
-    }
-    .about-grid p { color: var(--muted); margin-bottom: 16px; }
-    .info-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
-    .info-list .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
-    .info-list .item b { display: block; font-size: .78rem; color: var(--muted); }
-    .info-list .item span { font-weight: 600; }
-
-    /* ============ Skills ============ */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-    .skill { margin-bottom: 26px; }
-    .skill .top { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 600; }
-    .skill .top span:last-child { color: var(--accent-2); }
-    .bar { height: 10px; border-radius: 99px; background: var(--bg-soft); border: 1px solid var(--border); overflow: hidden; }
-    .bar i { display: block; height: 100%; width: 0%; background: var(--grad); border-radius: 99px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-    .tags span { padding: 8px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); font-size: .85rem; }
-
-    /* ============ Projects ============ */
-    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px; transition: var(--transition); position: relative; overflow: hidden;
-    }
-    .card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: var(--accent); }
-    .card .icon { font-size: 2rem; margin-bottom: 16px; }
-    .card h3 { margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: .92rem; margin-bottom: 18px; }
-    .card .links { display: flex; gap: 16px; font-weight: 600; font-size: .88rem; }
-    .card .links a { color: var(--accent-2); }
-    .card .links a:hover { text-decoration: underline; }
-
-    /* ============ Contact ============ */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
-    .contact-info .row { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
-    .contact-info .row .icon { width: 46px; height: 46px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); display: grid; place-items: center; font-size: 1.2rem; }
-    .contact-info b { display: block; }
-    .contact-info span { color: var(--muted); font-size: .9rem; }
-
-    form { display: grid; gap: 18px; }
-    .field { display: grid; gap: 8px; }
-    .field label { font-size: .85rem; font-weight: 600; }
-    .field input, .field textarea {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; color: var(--text); font-family: inherit; font-size: .95rem;
-      transition: var(--transition); resize: vertical;
-    }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,.18); }
-    .field .error { color: #f87171; font-size: .78rem; display: none; }
-    .field.invalid input, .field.invalid textarea { border-color: #f87171; }
-    .field.invalid .error { display: block; }
-
-    /* ============ Toast ============ */
-    #toast {
-      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(120px);
-      background: var(--card); border: 1px solid var(--accent); color: var(--text);
-      padding: 14px 22px; border-radius: 14px; box-shadow: var(--shadow); z-index: 1100;
-      transition: transform var(--transition);
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* ============ Back to top ============ */
-    #toTop {
-      position: fixed; right: 26px; bottom: 30px; width: 46px; height: 46px; border-radius: 14px;
-      background: var(--grad); color: #fff; border: none; cursor: pointer; font-size: 1.2rem;
-      display: grid; place-items: center; opacity: 0; pointer-events: none; transition: var(--transition);
-      z-index: 900; box-shadow: 0 10px 26px rgba(99,102,241,.35);
-    }
-    #toTop.show { opacity: 1; pointer-events: auto; }
-
-    /* ============ Footer ============ */
-    footer { padding: 40px 7%; text-align: center; color: var(--muted); border-top: 1px solid var(--border); }
-    footer .socials { display: flex; justify-content: center; gap: 18px; margin-bottom: 16px; }
-    footer .socials a { width: 40px; height: 40px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: grid; place-items: center; transition: var(--transition); }
-    footer .socials a:hover { transform: translateY(-3px); border-color: var(--accent); }
-
-    /* ============ Reveal animation ============ */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ============ Responsive ============ */
-    @media (max-width: 900px) {
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      #clock { position: static; text-align: left; margin-top: 24px; }
-    }
-    @media (max-width: 640px) {
-      section { padding: 72px 6%; }
-      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
-      .nav-links {
-        position: fixed; top: 72px; right: 0; flex-direction: column; gap: 20px;
-        background: var(--bg-soft); border: 1px solid var(--border); border-radius: 18px;
-        padding: 26px 30px; transform: translateX(120%); transition: transform var(--transition);
-      }
-      .nav-links.open { transform: translateX(0); }
-      #hamburger { display: grid; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio | bingshun2006-byte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        :root {
+            --bg: #f4f7ff;
+            --text: #1a1a2e;
+            --card: #ffffff;
+            --accent: #6366f1;
+            --shadow: rgba(0,0,0,0.1);
+        }
+        .dark {
+            --bg: #0f172a;
+            --text: #e2e8f0;
+            --card: #1e293b;
+            --accent: #818cf8;
+            --shadow: rgba(0,0,0,0.35);
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s ease;
+            overflow-x: hidden;
+        }
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 999;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            background: rgba(var(--bg), 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 99;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 0.8rem;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        #themeBtn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        section {
+            min-height: 90vh;
+            padding: 4rem 5%;
+        }
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .typing {
+            font-size: 1.8rem;
+            margin: 1rem 0;
+            min-height: 2.4rem;
+        }
+        .cursor {
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%,100% {opacity:1;}
+            50% {opacity:0;}
+        }
+        .clock {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .visit-count {
+            margin: 0.5rem 0;
+            opacity: 0.7;
+        }
+        .btn {
+            width: fit-content;
+            margin-top: 1.5rem;
+            padding: 0.7rem 1.4rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px var(--shadow);
+        }
+        .skills-container {
+            margin-top: 2rem;
+        }
+        .skill-item {
+            margin: 1.2rem 0;
+        }
+        .skill-name {
+            margin-bottom: 0.4rem;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(var(--accent),0.15);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 1s ease-out;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .project-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px var(--shadow);
+            transition: 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+        .contact-form {
+            max-width: 550px;
+            margin-top: 2rem;
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px var(--shadow);
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.7rem 0;
+            border: 1px solid rgba(var(--accent),0.2);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .contact-form button {
+            padding: 0.8rem 1.4rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+        }
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 0.8rem 1.4rem;
+            background: #22c55e;
+            color: white;
+            border-radius: 8px;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        #backTop {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width:768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card);
+                padding: 1rem;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
 </head>
 <body>
-
-  <canvas id="particles"></canvas>
-  <div id="progress"></div>
-
-  <!-- ============ Navbar ============ -->
-  <nav>
-    <a href="#home" class="logo">bingshun<span>.dev</span></a>
-    <div class="nav-links" id="navLinks">
-      <a href="#home" class="active">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
-      <button class="icon-btn" id="hamburger" title="Menu">☰</button>
-    </div>
-  </nav>
-
-  <!-- ============ Hero ============ -->
-  <header class="hero" id="home">
-    <div class="container">
-      <div class="eyebrow">✦ Welcome to my corner of the web</div>
-      <h1>Hi, I'm <span class="gradient">Bing Shun</span><br />I build creative web experiences.</h1>
-      <div class="typed-wrap">I'm a <span id="typed"></span><span class="cursor"></span></div>
-      <p class="bio">
-        A curious learner who loves clean code, playful design and useful tools.
-        This page is my little home on GitHub Pages — feel free to explore the sections below.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn primary">View Projects</a>
-        <a href="#contact" class="btn ghost">Get In Touch</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><h3 id="statYears">2+</h3><span>Years Learning</span></div>
-        <div class="stat"><h3 id="statProjects">12</h3><span>Projects Done</span></div>
-        <div class="stat"><h3 id="visitCount">0</h3><span>Visits (local)</span></div>
-      </div>
-    </div>
-    <div id="clock">
-      <div class="time" id="time">00:00:00</div>
-      <div id="date">—</div>
-    </div>
-  </header>
-
-  <!-- ============ About ============ -->
-  <section id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">About Me</div>
-        <h2>A little bit about who I am</h2>
-      </div>
-      <div class="about-grid">
-        <div class="avatar reveal">BS</div>
-        <div class="reveal">
-          <p>
-            I'm a student based in Malaysia, fascinated by how ideas turn into interfaces people can touch and use.
-            I enjoy experimenting with HTML, CSS and JavaScript, and I'm always picking up something new.
-          </p>
-          <p>
-            When I'm not coding, you'll likely find me playing games, reading, jotting down notes,
-            or planning my next small project.
-          </p>
-          <div class="info-list">
-            <div class="item"><b>Location</b><span>Selangor, Malaysia</span></div>
-            <div class="item"><b>Focus</b><span>Web Development</span></div>
-            <div class="item"><b>Learning</b><span>Front-end &amp; UX</span></div>
-            <div class="item"><b>Status</b><span>Open to opportunities</span></div>
-          </div>
+    <canvas id="particles"></canvas>
+    <div class="progress-bar" id="progress"></div>
+    <nav>
+        <div class="logo">bingshun2006-byte</div>
+        <div class="nav-links" id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <!-- Link to other html pages -->
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
         </div>
-      </div>
-    </div>
-  </section>
+        <div style="display:flex;gap:0.8rem;align-items:center;">
+            <button id="themeBtn">🌙</button>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
 
-  <!-- ============ Skills ============ -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Skills</div>
-        <h2>Tools &amp; abilities I work with</h2>
-        <p>Skill bars animate the first time they scroll into view.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="reveal">
-          <div class="skill">
-            <div class="top"><span>HTML / CSS</span><span>85%</span></div>
-            <div class="bar"><i data-level="85"></i></div>
-          </div>
-          <div class="skill">
-            <div class="top"><span>JavaScript</span><span>70%</span></div>
-            <div class="bar"><i data-level="70"></i></div>
-          </div>
-          <div class="skill">
-            <div class="top"><span>Git &amp; GitHub</span><span>65%</span></div>
-            <div class="bar"><i data-level="65"></i></div>
-          </div>
-        </div>
-        <div class="reveal">
-          <div class="tags">
-            <span>Responsive Design</span><span>UI Layout</span><span>Debugging</span>
-            <span>Problem Solving</span><span>Writing Notes</span><span>Adaptability</span>
-            <span>Curiosity</span><span>Self-learning</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <section id="home" class="hero">
+        <h1>Hi, I'm Bing Shun</h1>
+        <div class="typing" id="typing"></div>
+        <div class="clock" id="clock"></div>
+        <div class="visit-count">Visitor count: <span id="counter">0</span></div>
+        <a href="#projects" class="btn">View My Works</a>
+    </section>
 
-  <!-- ============ Projects ============ -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Projects</div>
-        <h2>Things I've built</h2>
-        <p>Replace these with your own real projects and links.</p>
-      </div>
-      <div class="projects-grid">
-        <div class="card reveal">
-          <div class="icon">🌐</div>
-          <h3>Personal Homepage</h3>
-          <p>This very site — a responsive single-page portfolio with theme toggle, animations and interactions.</p>
-          <div class="links"><a href="#">Live Demo</a><a href="#">Source</a></div>
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-item reveal">
+                <div class="skill-name">HTML / CSS</div>
+                <div class="skill-bar"><div class="skill-fill" data-value="85"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-bar"><div class="skill-fill" data-value="70"></div></div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-name">Git / GitHub</div>
+                <div class="skill-bar"><div class="skill-fill" data-value="75"></div></div>
+            </div>
         </div>
-        <div class="card reveal">
-          <div class="icon">🧮</div>
-          <h3>Toolbox Mini Apps</h3>
-          <p>Small utility pages: calculators, converters and checklists built with plain HTML, CSS and JS.</p>
-          <div class="links"><a href="#">Live Demo</a><a href="#">Source</a></div>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🎮</div>
-          <h3>Game Notes Hub</h3>
-          <p>A structured notes and strategy reference for games I play, organised by topic and category.</p>
-          <div class="links"><a href="#">Live Demo</a><a href="#">Source</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ Contact ============ -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Contact</div>
-        <h2>Let's connect</h2>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <div class="row">
-            <div class="icon">✉️</div>
-            <div><b>Email</b><span>bingshun2006@example.com</span></div>
-          </div>
-          <div class="row">
-            <div class="icon">📍</div>
-            <div><b>Location</b><span>Selangor, Malaysia</span></div>
-          </div>
-          <div class="row">
-            <div class="icon">💬</div>
-            <div><b>Social</b><span>GitHub: @bingshun2006-byte</span></div>
-          </div>
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <h3>GitHub Pages Portfolio</h3>
+                <p>Responsive personal homepage with dark mode and animations.</p>
+                <a class="btn" href="https://bingshun2006-byte.github.io/" target="_blank">Visit</a>
+            </div>
+            <div class="project-card reveal">
+                <h3>About Me Page</h3>
+                <p>Know more about my story.</p>
+                <a class="btn" href="about.html">Open</a>
+            </div>
+            <div class="project-card reveal">
+                <h3>Photo Gallery</h3>
+                <p>My image collection.</p>
+                <a class="btn" href="gallery.html">Open</a>
+            </div>
         </div>
-        <form id="contactForm" class="reveal" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" />
-            <div class="error">Please enter your name.</div>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" />
-            <div class="error">Please enter a valid email.</div>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Write your message..."></textarea>
-            <div class="error">Message must be at least 10 characters.</div>
-          </div>
-          <button type="submit" class="btn primary">Send Message</button>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Message" required></textarea>
+            <button type="submit">Send Message</button>
         </form>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <div class="socials">
-      <a href="#" title="GitHub">🐙</a>
-      <a href="#" title="Email">✉️</a>
-      <a href="#" title="Discord">🎮</a>
-    </div>
-    <p>© <span id="year"></span> Bing Shun · Built with plain HTML, CSS &amp; JavaScript.</p>
-  </footer>
+    <button id="backTop">↑</button>
+    <div id="toast">Message sent!</div>
 
-  <button id="toTop" title="Back to top">↑</button>
-  <div id="toast"></div>
+<script>
+// Theme Toggle
+const themeBtn = document.getElementById('themeBtn');
+if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+themeBtn.onclick = ()=>{
+    document.body.classList.toggle('dark');
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+};
 
-  <script>
-    /* ============ Theme toggle (persisted) ============ */
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) root.setAttribute('data-theme', savedTheme);
-    updateThemeIcon();
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateThemeIcon();
-    });
-    function updateThemeIcon() {
-      themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
+// Hamburger Menu
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+hamburger.onclick = ()=> navMenu.classList.toggle('open');
+
+// Typing Effect
+const typingEl = document.getElementById('typing');
+const texts = ["Frontend Learner", "GitHub Hobbyist", "Creative Coder"];
+let ti = 0, ci = 0, isDel = false;
+function type(){
+    const curr = texts[ti];
+    if(!isDel){
+        typingEl.innerHTML = curr.substring(0,++ci)+"<span class='cursor'>|</span>";
+        if(ci === curr.length){isDel=true; setTimeout(type,1200); return;}
+    }else{
+        typingEl.innerHTML = curr.substring(0,--ci)+"<span class='cursor'>|</span>";
+        if(ci === 0){isDel=false; ti=(ti+1)%texts.length;}
     }
+    setTimeout(type, isDel ? 60 : 100);
+}
+type();
 
-    /* ============ Typing effect ============ */
-    const roles = ['Student', 'Front-end Learner', 'Web Explorer', 'Problem Solver', 'Game Lover'];
-    const typedEl = document.getElementById('typed');
-    let roleIdx = 0, charIdx = 0, deleting = false;
-    function typeLoop() {
-      const word = roles[roleIdx];
-      typedEl.textContent = word.slice(0, charIdx);
-      if (!deleting) {
-        charIdx++;
-        if (charIdx > word.length) { deleting = true; setTimeout(typeLoop, 1400); return; }
-      } else {
-        charIdx--;
-        if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
-      }
-      setTimeout(typeLoop, deleting ? 45 : 90);
-    }
-    typeLoop();
+// Live Clock
+function updateClock(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleString();
+}
+updateClock();
+setInterval(updateClock,1000);
 
-    /* ============ Live clock ============ */
-    function tick() {
-      const now = new Date();
-      const t = now.toLocaleTimeString('en-MY', { hour12: false });
-      document.getElementById('time').textContent = t;
-      document.getElementById('date').textContent = now.toLocaleDateString('en-MY', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-    }
-    tick(); setInterval(tick, 1000);
+// Visit Counter
+let count = Number(localStorage.getItem('visitCount')) || 0;
+count++;
+localStorage.setItem('visitCount', count);
+document.getElementById('counter').textContent = count;
 
-    /* ============ Visit counter (localStorage) ============ */
-    const visits = Number(localStorage.getItem('visits') || 0) + 1;
-    localStorage.setItem('visits', visits);
-    document.getElementById('visitCount').textContent = visits;
+// Scroll Progress Bar
+window.onscroll = ()=>{
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height)*100;
+    document.getElementById('progress').style.width = scrolled + "%";
 
-    /* ============ Year ============ */
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Back to top
+    const backTop = document.getElementById('backTop');
+    backTop.style.opacity = winScroll>300 ? "1" : "0";
+};
+document.getElementById('backTop').onclick = ()=> window.scrollTo({top:0, behavior:'smooth'});
 
-    /* ============ Scroll progress + back to top ============ */
-    const progress = document.getElementById('progress');
-    const toTop = document.getElementById('toTop');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
-      progress.style.width = (scrolled * 100) + '%';
-      toTop.classList.toggle('show', h.scrollTop > 400);
-      highlightNav();
-    });
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+// Reveal Animation
+const reveals = document.querySelectorAll('.reveal');
+function checkReveal(){
+    reveals.forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 80) el.classList.add('active');
+    })
+}
+window.addEventListener('scroll', checkReveal);
+checkReveal();
 
-    /* ============ Mobile menu ============ */
-    const navLinks = document.getElementById('navLinks');
-    const burger = document.getElementById('hamburger');
-    burger.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-    /* ============ Active nav on scroll ============ */
-    const sections = document.querySelectorAll('section[id], header[id]');
-    function highlightNav() {
-      let current = 'home';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-      navLinks.querySelectorAll('a').forEach(a =>
-        a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-    }
-
-    /* ============ Reveal on scroll ============ */
-    const revealObs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-    /* ============ Skill bars animate ============ */
-    const barObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.level + '%');
-          barObs.unobserve(e.target);
+// Skill Bar Animation
+function animateSkills(){
+    document.querySelectorAll('.skill-fill').forEach(bar=>{
+        const rect = bar.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 60 && !bar.dataset.done){
+            bar.style.width = bar.dataset.value + "%";
+            bar.dataset.done = true;
         }
-      });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.skills-grid').forEach(el => barObs.observe(el));
+    })
+}
+window.addEventListener('scroll', animateSkills);
+animateSkills();
 
-    /* ============ Form validation + toast ============ */
-    const form = document.getElementById('contactForm');
-    const toast = document.getElementById('toast');
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
+// Contact Form Toast
+const toast = document.getElementById('toast');
+document.getElementById('contactForm').onsubmit = (e)=>{
+    e.preventDefault();
+    toast.style.opacity = 1;
+    setTimeout(()=> toast.style.opacity=0, 2200);
+    e.target.reset();
+};
+
+// Particle Canvas
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+class Particle{
+    constructor(){
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.r = Math.random()*2 + 0.5;
+        this.sx = (Math.random()-0.5)*0.8;
+        this.sy = (Math.random()-0.5)*0.8;
     }
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      let valid = true;
-      const name = form.name, email = form.email, message = form.message;
-      const fields = [
-        { el: name, ok: name.value.trim().length > 0 },
-        { el: email, ok: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) },
-        { el: message, ok: message.value.trim().length >= 10 }
-      ];
-      fields.forEach(f => {
-        f.el.closest('.field').classList.toggle('invalid', !f.ok);
-        if (!f.ok) valid = false;
-      });
-      if (valid) {
-        showToast('✅ Message sent! (Demo — no backend connected.)');
-        form.reset();
-      } else {
-        showToast('⚠️ Please fix the highlighted fields.');
-      }
-    });
-
-    /* ============ Particle background ============ */
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let particles = [], mouse = { x: null, y: null };
-    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-    resize(); window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-    const COUNT = Math.min(70, Math.floor(innerWidth / 18));
-    for (let i = 0; i < COUNT; i++) {
-      particles.push({
-        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5,
-        r: Math.random() * 2.2 + 1
-      });
-    }
-    function drawParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const color = root.getAttribute('data-theme') === 'dark' ? '150,160,220' : '90,100,160';
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-        if (mouse.x !== null) {
-          const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-          if (d < 120) { p.x += dx / d * .6; p.y += dy / d * .6; }
-        }
+    draw(){
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${color},.55)`;
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent');
         ctx.fill();
-      });
-      /* links */
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 110) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(${color},${(1 - d / 110) * .18})`;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(drawParticles);
     }
-    drawParticles();
-  </script>
+    update(){
+        this.x += this.sx;
+        this.y += this.sy;
+        if(this.x<0||this.x>canvas.width) this.sx *= -1;
+        if(this.y<0||this.y>canvas.height) this.sy *= -1;
+    }
+}
+for(let i=0;i<60;i++) particles.push(new Particle());
+function drawParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        p.update(); p.draw();
+    })
+    requestAnimationFrame(drawParticles);
+}
+drawParticles();
+</script>
 </body>
 </html>
+
